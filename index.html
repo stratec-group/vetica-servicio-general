@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Vética — [Nombre del servicio]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#FFFAF8;color:#0a0a0a;min-width:1280px;overflow-x:hidden;}
+
+:root{
+  --v:#002612;
+  --lima:#E6FF82;
+  --lila:#E3C5F9;
+  --lila-mid:#C9A8F0;
+  --lila-dark:#7B4FBF;
+  --lila-pale:#F5EEFF;
+  --crema:#FFFAF8;
+  --crema2:#F2EBE2;
+  --negro:#0a0a0a;
+  --tx:#1a1a1a;
+  --tx2:#444;
+  --tx3:#888;
+  --border:#E0D8CE;
+}
+
+/* ─── TEMPLATE BADGE ─── */
+.tpl-badge{
+  position:fixed;bottom:20px;right:20px;z-index:999;
+  background:var(--negro);color:var(--lima);
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 16px;border-radius:100px;
+  display:flex;align-items:center;gap:8px;
+}
+.tpl-badge::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--lima);flex-shrink:0;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--lima);
+  border-bottom:1px solid rgba(0,38,18,.12);
+  height:70px;padding:0 60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo-wrap{width:148px;height:42px;flex-shrink:0;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{
+  font-size:14px;font-weight:500;color:var(--v);
+  text-decoration:none;letter-spacing:-.01em;transition:opacity .2s;
+}
+.nav-links a:hover{opacity:.6;}
+.nav-links a.active{font-weight:700;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.nav-wa{
+  font-size:13px;font-weight:500;color:var(--v);
+  text-decoration:none;display:flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:100px;
+  border:1px solid rgba(0,38,18,.2);transition:border-color .2s;
+}
+.nav-wa:hover{border-color:var(--v);}
+.nav-cta{
+  background:var(--v);color:var(--lima);
+  font-size:13px;font-weight:700;letter-spacing:-.01em;
+  padding:10px 22px;border-radius:100px;text-decoration:none;
+  transition:opacity .2s;
+}
+.nav-cta:hover{opacity:.88;}
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb{
+  background:var(--crema);
+  border-bottom:1px solid var(--border);
+  padding:12px 60px;
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--tx3);
+}
+.breadcrumb a{color:var(--tx3);text-decoration:none;transition:color .2s;}
+.breadcrumb a:hover{color:var(--v);}
+.breadcrumb span{color:var(--border);}
+.breadcrumb strong{color:var(--tx);font-weight:500;}
+
+/* ─── HERO DEL SERVICIO ─── */
+.srv-hero{
+  background:var(--v);
+  display:grid;grid-template-columns:55% 45%;
+  min-height:520px;
+}
+.srv-hero-left{
+  padding:72px 60px 72px 60px;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.srv-category{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-bottom:28px;width:fit-content;
+}
+.srv-category-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--lila);flex-shrink:0;
+}
+.srv-category-text{
+  font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(255,250,248,.45);
+}
+.srv-hero-h{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:56px;line-height:1.0;color:var(--crema);
+  letter-spacing:-.03em;margin-bottom:12px;
+}
+.srv-hero-h .ac{color:var(--lima);}
+.srv-hero-sub{
+  font-size:18px;font-weight:300;color:rgba(255,250,248,.55);
+  line-height:1.65;max-width:440px;margin-bottom:40px;
+  letter-spacing:-.01em;
+}
+.srv-hero-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.btn-lima{
+  background:var(--lima);color:var(--v);
+  font-size:14px;font-weight:700;
+  padding:13px 28px;border-radius:100px;text-decoration:none;
+  letter-spacing:-.01em;transition:transform .15s,box-shadow .15s;
+}
+.btn-lima:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(230,255,130,.25);}
+.btn-lila-ghost{
+  border:1.5px solid var(--lila);color:var(--lila);
+  font-size:14px;font-weight:600;
+  padding:12px 26px;border-radius:100px;text-decoration:none;
+  letter-spacing:-.01em;transition:background .2s;
+}
+.btn-lila-ghost:hover{background:rgba(227,197,249,.12);}
+
+/* Hero derecho: imagen + keypoints */
+.srv-hero-right{
+  display:flex;flex-direction:column;
+  padding:48px 60px 0 52px;gap:16px;
+}
+.srv-hero-img{
+  flex:1;border-radius:16px 16px 0 0;overflow:hidden;
+  position:relative;background:rgba(255,255,255,.05);
+  min-height:280px;
+}
+.srv-hero-img img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center top;opacity:.8;display:block;
+}
+.srv-hero-img-badge{
+  position:absolute;bottom:14px;left:14px;
+  background:rgba(0,38,18,.8);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.1);border-radius:10px;
+  padding:10px 14px;
+}
+.srv-hero-img-badge p{font-size:12px;color:rgba(255,250,248,.7);font-weight:500;}
+.srv-hero-img-badge strong{font-size:13px;color:var(--lima);font-weight:700;display:block;margin-top:1px;}
+/* Keypoints row */
+.srv-keypoints{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  flex-shrink:0;padding-bottom:0;
+}
+.kp{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:14px 16px;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.kp-check{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--lima);display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;color:var(--v);flex-shrink:0;margin-top:1px;
+}
+.kp p{font-size:12px;color:rgba(255,250,248,.65);line-height:1.45;}
+
+/* ─── TICKER (igual que home) ─── */
+.ticker{
+  background:var(--lila);
+  padding:13px 0;overflow:hidden;white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-flex;gap:0;animation:ticker 22s linear infinite;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:12px;
+  color:var(--lila-dark);letter-spacing:.08em;text-transform:uppercase;
+  padding:0 24px;display:inline-flex;align-items:center;gap:16px;
+}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--lila-dark);opacity:.4;flex-shrink:0;}
+
+/* ─── SHARED ─── */
+.section{padding:88px 60px;}
+.section-alt{background:var(--crema2);}
+.section-dark{background:var(--v);}
+.section-negro{background:var(--negro);}
+.section-lila{background:var(--lila);}
+
+.eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tx3);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--border);display:block;}
+.eyebrow-dark{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.28);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow-dark::before{content:'';width:24px;height:1px;background:rgba(255,255,255,.15);display:block;}
+.eyebrow-lila{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(0,38,18,.4);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow-lila::before{content:'';width:24px;height:1px;background:rgba(0,38,18,.2);display:block;}
+
+.sec-title{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:44px;line-height:1.0;letter-spacing:-.03em;color:var(--tx);
+}
+.sec-title .ac{color:var(--v);}
+.sec-title-dark{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:44px;line-height:1.0;letter-spacing:-.03em;color:var(--crema);
+}
+.sec-title-dark .ac{color:var(--lima);}
+.sec-title-lila{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:44px;line-height:1.0;letter-spacing:-.03em;color:var(--negro);
+}
+.sec-title-lila .ac{color:var(--lila-dark);}
+
+/* ─── PARA QUIÉN ─── */
+.pq-wrap{
+  display:grid;grid-template-columns:320px 1fr;
+  gap:72px;align-items:start;
+}
+.pq-intro h2{margin-bottom:16px;}
+.pq-intro p{
+  font-size:15px;color:var(--tx2);line-height:1.7;margin-top:12px;
+}
+.pq-chips{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;}
+.pq-chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--lila-pale);border:1px solid var(--lila);
+  border-radius:100px;padding:9px 18px;
+  font-size:14px;font-weight:500;color:var(--lila-dark);
+  transition:background .2s;
+}
+.pq-chip:hover{background:var(--lila);}
+.pq-chip-icon{font-size:16px;}
+
+/* ─── SUBSERVICIOS ─── */
+.subserv-intro{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:72px;align-items:end;margin-bottom:48px;
+}
+.subserv-intro p{font-size:16px;color:var(--tx2);line-height:1.7;}
+.subserv-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+.ss-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:16px;padding:26px;
+  display:flex;flex-direction:column;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.ss-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--lima);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.ss-card:hover{
+  border-color:var(--v);transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(0,38,18,.09);
+}
+.ss-card:hover::before{transform:scaleX(1);}
+.ss-icon{
+  font-size:26px;margin-bottom:16px;
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.ss-icon.lima{background:var(--lima);}
+.ss-icon.lila{background:var(--lila);}
+.ss-card h4{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:16px;color:var(--tx);letter-spacing:-.02em;
+  margin-bottom:8px;line-height:1.25;
+}
+.ss-card p{font-size:14px;color:var(--tx2);line-height:1.65;flex:1;}
+/* Card extra (¿algo diferente?) */
+.ss-extra{
+  background:var(--lima);border:none;
+  justify-content:center;align-items:flex-start;
+}
+.ss-extra::before{display:none;}
+.ss-extra:hover{border:none;box-shadow:none;transform:none;}
+.ss-extra h4{color:var(--v);font-size:15px;}
+.ss-extra p{color:rgba(0,38,18,.65);}
+.ss-extra-link{
+  margin-top:16px;font-size:13px;font-weight:700;color:var(--v);
+  display:flex;align-items:center;gap:5px;text-decoration:none;
+}
+
+/* ─── ARGUMENTO DE VALOR ─── */
+.valor-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.valor-left{}
+.valor-left h2{margin-bottom:24px;}
+.valor-quote{
+  border-left:3px solid var(--lima);
+  padding:20px 24px;
+  font-size:18px;font-style:italic;font-weight:300;
+  color:var(--v);line-height:1.7;
+  background:rgba(230,255,130,.12);
+  border-radius:0 12px 12px 0;
+  margin-bottom:20px;
+}
+.valor-body{font-size:15px;color:var(--tx2);line-height:1.75;}
+.valor-right{display:flex;flex-direction:column;gap:14px;}
+.stat-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:22px 24px;
+  display:flex;align-items:center;gap:20px;
+}
+.stat-card:first-child{background:var(--v);border-color:var(--v);}
+.stat-n{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:40px;line-height:1;color:var(--v);
+  min-width:80px;letter-spacing:-.03em;
+}
+.stat-card:first-child .stat-n{color:var(--lima);}
+.stat-card p{font-size:14px;color:var(--tx2);line-height:1.5;}
+.stat-card:first-child p{color:rgba(255,250,248,.6);}
+.valor-img{
+  border-radius:14px;overflow:hidden;
+  height:160px;position:relative;
+}
+.valor-img img{width:100%;height:100%;object-fit:cover;}
+
+/* ─── PROCESO ESPECÍFICO ─── */
+.proceso-wrap{
+  display:grid;grid-template-columns:1fr 1fr;min-height:520px;
+}
+.proceso-left{
+  background:var(--v);padding:80px 60px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.proceso-left h2{margin-bottom:16px;}
+.proceso-left p{
+  font-size:15px;color:rgba(255,250,248,.48);
+  line-height:1.7;margin-bottom:44px;
+}
+.proceso-img{border-radius:14px;overflow:hidden;height:200px;}
+.proceso-img img{width:100%;height:100%;object-fit:cover;opacity:.65;}
+.proceso-right{
+  background:var(--crema);padding:80px 60px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.paso{
+  display:grid;grid-template-columns:56px 1fr;gap:16px;
+  padding:24px 0;border-bottom:1px solid var(--border);
+}
+.paso:first-child{padding-top:0;}
+.paso:last-child{border-bottom:none;padding-bottom:0;}
+.paso-num{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:12px;color:var(--tx3);letter-spacing:.1em;padding-top:4px;
+}
+.paso-body h4{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:17px;color:var(--tx);letter-spacing:-.02em;margin-bottom:6px;
+}
+.paso-body p{font-size:14px;color:var(--tx2);line-height:1.65;}
+
+/* ─── CTA SERVICIO ─── */
+.cta-srv{
+  display:grid;grid-template-columns:1fr 1fr;min-height:440px;
+}
+.cta-srv-left{
+  background:var(--lima);padding:72px 60px;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(0,38,18,.1);
+}
+.cta-srv-eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(0,38,18,.4);margin-bottom:24px;
+  display:flex;align-items:center;gap:10px;
+}
+.cta-srv-eyebrow::before{content:'';width:24px;height:1px;background:rgba(0,38,18,.25);display:block;}
+.cta-srv-left h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:44px;line-height:.95;letter-spacing:-.04em;
+  color:var(--v);margin-bottom:20px;
+}
+.cta-srv-left p{font-size:15px;color:rgba(0,38,18,.58);line-height:1.7;}
+/* Testimonio integrado */
+.cta-srv-quote{
+  margin-top:36px;padding:20px 22px;
+  background:rgba(0,38,18,.07);border-radius:12px;
+}
+.cta-srv-quote p{font-size:14px;color:rgba(0,38,18,.65);font-style:italic;line-height:1.65;}
+.cta-srv-quote footer{
+  margin-top:12px;font-size:12px;font-weight:600;color:rgba(0,38,18,.5);
+  display:flex;align-items:center;gap:8px;
+}
+.cta-srv-quote footer::before{
+  content:'';width:16px;height:1px;background:rgba(0,38,18,.3);
+}
+.cta-srv-right{
+  background:var(--v);padding:72px 60px;
+  display:flex;flex-direction:column;justify-content:center;gap:22px;
+}
+.cta-btns{display:flex;flex-direction:column;gap:12px;}
+.btn-cta-lima{
+  background:var(--lima);color:var(--v);
+  font-size:15px;font-weight:700;
+  padding:16px 32px;border-radius:100px;
+  text-decoration:none;letter-spacing:-.01em;text-align:center;
+  transition:transform .15s;
+}
+.btn-cta-lima:hover{transform:translateY(-1px);}
+.btn-cta-lila{
+  background:rgba(227,197,249,.1);
+  border:1.5px solid var(--lila);color:var(--lila);
+  font-size:15px;font-weight:600;
+  padding:15px 32px;border-radius:100px;
+  text-decoration:none;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .2s;
+}
+.btn-cta-lila:hover{background:rgba(227,197,249,.2);}
+.cta-trust{display:flex;flex-direction:column;gap:9px;}
+.cta-trust-item{
+  font-size:13px;color:rgba(255,250,248,.38);
+  display:flex;align-items:center;gap:10px;
+}
+.cta-trust-item::before{
+  content:'';width:4px;height:4px;border-radius:50%;
+  background:var(--lima);flex-shrink:0;
+}
+.cta-contact{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;}
+.cta-contact p{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.22);margin-bottom:14px;
+}
+.cta-contact-row{
+  font-size:14px;color:rgba(255,250,248,.55);
+  margin-bottom:10px;display:flex;align-items:center;gap:10px;
+}
+
+/* ─── OTROS SERVICIOS ─── */
+.otros-section{background:var(--negro);padding:72px 60px;}
+.otros-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:40px;
+}
+.otros-top h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:36px;letter-spacing:-.03em;color:#fff;line-height:1;
+}
+.otros-top h2 em{color:var(--lima);font-style:normal;}
+.otros-top a{font-size:13px;font-weight:600;color:var(--lila);text-decoration:none;}
+.otros-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.otro-card{
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;
+  padding:24px;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+  text-decoration:none;display:block;
+}
+.otro-card:hover{
+  background:rgba(255,255,255,.05);
+  border-color:rgba(255,255,255,.2);
+  transform:translateY(-2px);
+}
+.otro-icon{font-size:24px;margin-bottom:14px;display:block;}
+.otro-card h4{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:15px;color:#fff;letter-spacing:-.02em;margin-bottom:6px;line-height:1.3;
+}
+.otro-card p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.5;}
+.otro-link{
+  margin-top:16px;font-size:12px;font-weight:700;
+  color:var(--lila);display:flex;align-items:center;gap:4px;
+  letter-spacing:.01em;
+}
+
+/* ─── FOOTER ─── */
+footer{background:var(--negro);padding:64px 60px 32px;border-top:1px solid rgba(255,255,255,.07);}
+.footer-top{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;
+  gap:40px;padding-bottom:52px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  margin-bottom:32px;
+}
+.footer-logo-wrap{width:148px;height:42px;margin-bottom:16px;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.28);line-height:1.7;margin-bottom:22px;max-width:230px;}
+.footer-social{display:flex;gap:8px;}
+.social-pill{
+  border:1px solid rgba(255,255,255,.14);border-radius:100px;
+  padding:6px 14px;font-size:12px;color:rgba(255,255,255,.38);cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.social-pill:hover{border-color:var(--lila);color:var(--lila);}
+.footer-col h5{
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.22);margin-bottom:18px;
+}
+.footer-col a{
+  display:block;font-size:14px;color:rgba(255,255,255,.48);
+  text-decoration:none;margin-bottom:10px;transition:color .2s;
+}
+.footer-col a:hover,.footer-col a.active{color:var(--lima);}
+.footer-bottom{
+  display:flex;justify-content:space-between;
+  font-size:12px;color:rgba(255,255,255,.18);
+}
+</style>
+</head>
+<body>
+
+<div class="tpl-badge">Plantilla · Página de servicio</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo-wrap"><svg width="100%" height="100%" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="100 255 530 210"><defs><style>.ll-1{fill:#e6ff82;}.ll-1,.ll-2{stroke-width:0px;}.ll-2{fill:#002612;}</style></defs><path class="ll-2" d="M222.4,293.7l13.39-16.14h-13.73l-9.27,16.14h9.61ZM256.73,408.02h-64.03v-41.2h57.16v-12.01h-57.16v-41.2h62.31v-12.01h-77.07v118.44h78.79v-12.01Z"/><path class="ll-2" d="M366.59,313.61v-12.01h-99.21v12.01h42.23v106.42h14.76v-106.42h42.23Z"/><path class="ll-2" d="M398.51,420.03v-118.44h-14.76v118.44h14.76Z"/><path class="ll-2" d="M475.93,299.19c-33.64,0-55.96,26.09-55.96,62.14s19.23,61.11,53.73,61.11c31.24,0,47.2-18.71,49.43-40.17l.17-1.72h-14.76l-.34,1.72c-3.43,16.99-13.9,28.49-33.64,28.49-23.34,0-38.11-20.94-38.11-50.12s14.93-49.78,39.14-49.78c19.74,0,30.21,11.5,33.64,28.49l.34,1.72h14.76l-.17-1.72c-2.4-23.17-18.2-40.17-48.23-40.17Z"/><path class="ll-2" d="M165.76,300.8h-12.23l-11.01,108.12h-12.54l-11.01-108.12h-12.23l12.23,120.36h34.56l12.23-120.36Z"/><path class="ll-2" d="M593.27,420.56l-12.23-120.36h-34.56l-12.23,120.36h12.23l4.43-43.89h25.54l4.59,43.89h12.23ZM552.13,364.43l5.35-52h12.54l5.2,52h-23.09Z"/></svg></div>
+  <div class="nav-links">
+    <a href="#" class="active">Servicios</a>
+    <a href="#">Cómo trabajamos</a>
+    <a href="#">Nosotros</a>
+    <a href="#">Blog</a>
+    <a href="#">Contacto</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-wa">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#" class="nav-cta">Agenda una asesoría</a>
+  </div>
+</nav>
+
+<!-- ── BREADCRUMB ── -->
+<div class="breadcrumb">
+  <a href="#">Inicio</a>
+  <span>/</span>
+  <a href="#">Servicios</a>
+  <span>/</span>
+  <strong>[Nombre del servicio]</strong>
+</div>
+
+<!-- ── HERO DEL SERVICIO ── -->
+<section class="srv-hero">
+  <div class="srv-hero-left">
+    <div class="srv-category">
+      <div class="srv-category-dot"></div>
+      <span class="srv-category-text">[Categoría del servicio]</span>
+    </div>
+    <h1 class="srv-hero-h">
+      [Frase de impacto<br>del <span class="ac">servicio.]</span>
+    </h1>
+    <p class="srv-hero-sub">[Párrafo de contexto: 2–3 líneas. Sin tecnicismos. Explica para quién es este servicio y por qué importa — desde el punto de vista del cliente, no de la firma.]</p>
+    <div class="srv-hero-ctas">
+      <a href="#" class="btn-lima">Agenda una asesoría</a>
+      <a href="#" class="btn-lila-ghost">Cuéntanos tu caso →</a>
+    </div>
+  </div>
+  <div class="srv-hero-right">
+    <div class="srv-hero-img">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&h=400&q=80&fit=crop&crop=top" alt="[Imagen del servicio]">
+      <div class="srv-hero-img-badge">
+        <p>[Dato o promesa del servicio]</p>
+        <strong>[Resultado clave]</strong>
+      </div>
+    </div>
+    <div class="srv-keypoints">
+      <div class="kp">
+        <div class="kp-check">✓</div>
+        <p>[Punto clave 1 del servicio]</p>
+      </div>
+      <div class="kp">
+        <div class="kp-check">✓</div>
+        <p>[Punto clave 2 del servicio]</p>
+      </div>
+      <div class="kp">
+        <div class="kp-check">✓</div>
+        <p>[Punto clave 3 del servicio]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">[Subservicio 1]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 2]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 3]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 4]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 5]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 1]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 2]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 3]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 4]<span class="ticker-dot"></span></span>
+    <span class="ticker-item">[Subservicio 5]<span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- ── PARA QUIÉN ── -->
+<section class="section">
+  <div class="pq-wrap">
+    <div class="pq-intro">
+      <div class="eyebrow">¿Para quién es?</div>
+      <h2 class="sec-title">Este servicio<br>es para ti <span class="ac">si…</span></h2>
+      <p>[Frase introductoria de 1–2 líneas que contextualice los perfiles de cliente que más necesitan este servicio.]</p>
+    </div>
+    <div class="pq-chips">
+      <div class="pq-chip"><span class="pq-chip-icon">🏢</span>[Perfil de cliente 1]</div>
+      <div class="pq-chip"><span class="pq-chip-icon">🎨</span>[Perfil de cliente 2]</div>
+      <div class="pq-chip"><span class="pq-chip-icon">🚀</span>[Perfil de cliente 3]</div>
+      <div class="pq-chip"><span class="pq-chip-icon">💻</span>[Perfil de cliente 4]</div>
+      <div class="pq-chip"><span class="pq-chip-icon">🌍</span>[Perfil de cliente 5]</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUBSERVICIOS ── -->
+<section class="section section-alt">
+  <div class="subserv-intro">
+    <div>
+      <div class="eyebrow">Qué hacemos</div>
+      <h2 class="sec-title">Todo lo que<br><span class="ac">incluye</span> este servicio</h2>
+    </div>
+    <p>Cada punto puede contratarse por separado o en conjunto. Si no sabes cuál necesitas, cuéntanos tu situación y te orientamos sin costo.</p>
+  </div>
+  <div class="subserv-grid">
+    <div class="ss-card">
+      <div class="ss-icon lima">🛡️</div>
+      <h4>[Subservicio 1]</h4>
+      <p>[Descripción breve. Qué incluye y para qué sirve en 1–2 líneas.]</p>
+    </div>
+    <div class="ss-card">
+      <div class="ss-icon lila">📋</div>
+      <h4>[Subservicio 2]</h4>
+      <p>[Descripción breve. Qué incluye y para qué sirve en 1–2 líneas.]</p>
+    </div>
+    <div class="ss-card">
+      <div class="ss-icon lima">✍️</div>
+      <h4>[Subservicio 3]</h4>
+      <p>[Descripción breve. Qué incluye y para qué sirve en 1–2 líneas.]</p>
+    </div>
+    <div class="ss-card">
+      <div class="ss-icon lila">🔍</div>
+      <h4>[Subservicio 4]</h4>
+      <p>[Descripción breve. Qué incluye y para qué sirve en 1–2 líneas.]</p>
+    </div>
+    <div class="ss-card">
+      <div class="ss-icon lima">🔗</div>
+      <h4>[Subservicio 5]</h4>
+      <p>[Descripción breve. Qué incluye y para qué sirve en 1–2 líneas.]</p>
+    </div>
+    <div class="ss-extra ss-card">
+      <h4>¿Necesitas algo diferente?</h4>
+      <p>Cuéntanos tu caso — lo revisamos contigo y encontramos la mejor forma de acompañarte.</p>
+      <a href="#" class="ss-extra-link">Hablemos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARGUMENTO DE VALOR ── -->
+<section class="section">
+  <div class="valor-wrap">
+    <div class="valor-left">
+      <div class="eyebrow">Por qué importa</div>
+      <h2 class="sec-title" style="margin-bottom:24px;">No es un trámite.<br>Es una decisión <span class="ac">estratégica.</span></h2>
+      <div class="valor-quote">
+        "[Caso de uso o situación real que ilustre el valor del servicio. Puede comenzar con 'Imagina que...' o '¿Sabías que...?'. 1–2 líneas que conecten emocionalmente con el cliente.]"
+      </div>
+      <p class="valor-body">[Párrafo de 2–3 líneas que explique la consecuencia de no tener este servicio o el beneficio claro de tenerlo — en lenguaje humano, no jurídico.]</p>
+    </div>
+    <div class="valor-right">
+      <div class="stat-card">
+        <div class="stat-n">[X]</div>
+        <p>[Dato o estadística relevante que refuerce el argumento. Ej: "meses de espera en trámites sin acompañamiento".]</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">[X]</div>
+        <p>[Segundo dato que complemente el argumento de valor del servicio.]</p>
+      </div>
+      <div class="valor-img">
+        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&h=320&q=80&fit=crop&crop=top" alt="[Imagen de apoyo]">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESO ESPECÍFICO ── -->
+<section>
+  <div class="proceso-wrap">
+    <div class="proceso-left">
+      <div class="eyebrow-dark">Cómo trabajamos este servicio</div>
+      <h2 class="sec-title-dark" style="margin-bottom:16px;">Lo que pasa<br>paso a <span class="ac">paso</span></h2>
+      <p>Cada servicio tiene su propio flujo. Aquí te explicamos exactamente qué ocurre desde que nos contactas hasta que tienes el resultado en mano.</p>
+      <div class="proceso-img" style="margin-top:auto;">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700&h=400&q=80&fit=crop&crop=top" alt="Proceso de trabajo">
+      </div>
+    </div>
+    <div class="proceso-right">
+      <div class="paso">
+        <div class="paso-num">01 —</div>
+        <div class="paso-body">
+          <h4>[Paso 1 del proceso específico]</h4>
+          <p>[Descripción de qué hace Vética en esta etapa y qué puede esperar el cliente.]</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">02 —</div>
+        <div class="paso-body">
+          <h4>[Paso 2 del proceso específico]</h4>
+          <p>[Descripción de qué hace Vética en esta etapa y qué puede esperar el cliente.]</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">03 —</div>
+        <div class="paso-body">
+          <h4>[Paso 3 del proceso específico]</h4>
+          <p>[Descripción de qué hace Vética en esta etapa y qué puede esperar el cliente.]</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">04 —</div>
+        <div class="paso-body">
+          <h4>[Paso 4 — Entrega y cierre]</h4>
+          <p>[Qué recibe el cliente al final, cómo queda protegido y cuál es el resultado concreto.]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA DEL SERVICIO ── -->
+<section class="cta-srv">
+  <div class="cta-srv-left">
+    <div class="cta-srv-eyebrow">¿Necesitas este servicio?</div>
+    <h2>Cuéntanos<br>tu caso —<br>sin compromiso.</h2>
+    <p>La primera conversación es sin costo. Te decimos, con honestidad, si podemos ayudarte, cómo y cuánto podría tomar.</p>
+    <div class="cta-srv-quote">
+      <p>"[Testimonio corto relacionado específicamente con este servicio. Una sola frase potente y real.]"</p>
+      <footer>[Nombre · Perfil del cliente]</footer>
+    </div>
+  </div>
+  <div class="cta-srv-right">
+    <div class="cta-btns">
+      <a href="#" class="btn-cta-lima">Agenda una asesoría</a>
+      <a href="#" class="btn-cta-lila">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+    <div class="cta-trust">
+      <div class="cta-trust-item">Sin compromisos</div>
+      <div class="cta-trust-item">Respuesta en 24 horas</div>
+      <div class="cta-trust-item">Sin lenguaje jurídico innecesario</div>
+    </div>
+    <div class="cta-contact">
+      <p>O escríbenos directo</p>
+      <div class="cta-contact-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        WhatsApp — respuesta rápida
+      </div>
+      <div class="cta-contact-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        hola@vetica.co
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OTROS SERVICIOS ── -->
+<section class="otros-section">
+  <div class="otros-top">
+    <h2>También podemos<br>ayudarte con <em>esto</em></h2>
+    <a href="#">Ver todos los servicios →</a>
+  </div>
+  <div class="otros-grid">
+    <a href="#" class="otro-card">
+      <span class="otro-icon">🏢</span>
+      <h4>Derecho corporativo</h4>
+      <p>Sociedades, accionistas y estructura legal para crecer.</p>
+      <div class="otro-link">Ver servicio →</div>
+    </a>
+    <a href="#" class="otro-card">
+      <span class="otro-icon">🛡️</span>
+      <h4>Propiedad intelectual</h4>
+      <p>Marcas, derechos de autor y activos creativos.</p>
+      <div class="otro-link">Ver servicio →</div>
+    </a>
+    <a href="#" class="otro-card">
+      <span class="otro-icon">💻</span>
+      <h4>Negocios digitales</h4>
+      <p>Legal para e-commerce, datos, IA y plataformas.</p>
+      <div class="otro-link">Ver servicio →</div>
+    </a>
+    <a href="#" class="otro-card">
+      <span class="otro-icon">🔄</span>
+      <h4>Acompañamiento recurrente</h4>
+      <p>Tu equipo legal externo, mes a mes.</p>
+      <div class="otro-link">Ver servicio →</div>
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-wrap"><svg width="100%" height="100%" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="100 255 530 210"><defs><style>.ld-1{fill:#e6ff82;}.ld-1,.ld-2{stroke-width:0px;}.ld-2{fill:#002612;}</style></defs><path class="ld-1" d="M222.4,293.7l13.39-16.14h-13.73l-9.27,16.14h9.61ZM256.73,408.02h-64.03v-41.2h57.16v-12.01h-57.16v-41.2h62.31v-12.01h-77.07v118.44h78.79v-12.01Z"/><path class="ld-1" d="M366.59,313.61v-12.01h-99.21v12.01h42.23v106.42h14.76v-106.42h42.23Z"/><path class="ld-1" d="M398.51,420.03v-118.44h-14.76v118.44h14.76Z"/><path class="ld-1" d="M475.93,299.19c-33.64,0-55.96,26.09-55.96,62.14s19.23,61.11,53.73,61.11c31.24,0,47.2-18.71,49.43-40.17l.17-1.72h-14.76l-.34,1.72c-3.43,16.99-13.9,28.49-33.64,28.49-23.34,0-38.11-20.94-38.11-50.12s14.93-49.78,39.14-49.78c19.74,0,30.21,11.5,33.64,28.49l.34,1.72h14.76l-.17-1.72c-2.4-23.17-18.2-40.17-48.23-40.17Z"/><path class="ld-1" d="M165.76,300.8h-12.23l-11.01,108.12h-12.54l-11.01-108.12h-12.23l12.23,120.36h34.56l12.23-120.36Z"/><path class="ld-1" d="M593.27,420.56l-12.23-120.36h-34.56l-12.23,120.36h12.23l4.43-43.89h25.54l4.59,43.89h12.23ZM552.13,364.43l5.35-52h12.54l5.2,52h-23.09Z"/></svg></div>
+      <p class="footer-desc">Firma legal boutique. Acompañamos empresas, marcas y personas en sus decisiones jurídicas más importantes.</p>
+      <div class="footer-social">
+        <div class="social-pill">LinkedIn</div>
+        <div class="social-pill">Instagram</div>
+        <div class="social-pill">WhatsApp</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <a href="#">Derecho corporativo</a>
+      <a href="#">Propiedad intelectual</a>
+      <a href="#">Contratos y patrimonio</a>
+      <a href="#">Negocios digitales</a>
+      <a href="#">Acompañamiento recurrente</a>
+    </div>
+    <div class="footer-col">
+      <h5>Firma</h5>
+      <a href="#">Nosotros</a>
+      <a href="#">Cómo trabajamos</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="#" class="active">Agenda una asesoría</a>
+      <a href="#">Test legal</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">hola@vetica.co</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Términos y condiciones</a>
+      <a href="#">Habeas data</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Vética Jurídica. Todos los derechos reservados.</span>
+    <span>Bogotá, Colombia</span>
+  </div>
+</footer>
+
+</body>
+</html>
